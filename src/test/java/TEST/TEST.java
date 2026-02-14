@@ -102,9 +102,10 @@ public class TEST extends BASE{
       Thread.sleep(2000);
       test = extent.createTest("Order Details page verification");
       ORDERDETAILS o = new ORDERDETAILS(driver);
-      o.home();
       o.myorders();
 	  o.view();
+	  JavascriptExecutor js = (JavascriptExecutor) driver;
+      js.executeScript("window.scrollBy(0,100)");
 	  Thread.sleep(1000);
 	}
 	

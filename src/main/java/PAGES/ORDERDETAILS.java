@@ -9,9 +9,8 @@ public class ORDERDETAILS {
 
 	public WebDriver driver;
 	
-	//Test Case - Click Home -> Click My Orders  -> Click View button 
+	//Test Case -  Click My Orders  -> Click View button 
 	
-	@FindBy(xpath = "//a[text()='Home']")WebElement home;
 	@FindBy(xpath = "//a[text()='My Orders']")WebElement myorders;
 	@FindBy(xpath = "//a[text()='View'][1]")WebElement view;
 	
@@ -21,10 +20,6 @@ public ORDERDETAILS(WebDriver driver) {
 		this.driver=driver;
 		PageFactory.initElements(driver,this); //constructor
 	}
-
-    public void home() {
-    	home.click();
-	}	
 
     public void myorders() {
     	myorders.click();
