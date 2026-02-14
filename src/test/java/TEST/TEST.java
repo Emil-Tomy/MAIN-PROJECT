@@ -6,6 +6,7 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.WebDriverWait;
+import org.testng.annotations.AfterTest;
 import org.testng.annotations.Test;
 
 import BASE.BASE;
@@ -19,9 +20,9 @@ import PAGES.SHOPBYCATEGORY;
 
 public class TEST extends BASE{
 	
+	//REGISTER PAGE
 	@Test(priority=0)
 	public void test() throws InterruptedException {
-		
 		
 		  driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(15));
 		  WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
@@ -35,21 +36,22 @@ public class TEST extends BASE{
 	      r.Registersubmit();
 	}
 	
+	//LOGIN PAGE
 	@Test(priority=1)
 	public void test1() {
 		
-	  driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(15));
-      WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
-      test = extent.createTest("Login page verification");
-      LOGIN l = new LOGIN(driver);
-      l.account();
-      l.enter_email("emiltomy97@gmail.com");
-      l.enter_password("emilakku");
-      l.click();
+	      driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(15));
+          WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
+          test = extent.createTest("Login page verification");
+          LOGIN l = new LOGIN(driver);
+          l.account();
+          l.enter_email("emiltomy97@gmail.com");
+          l.enter_password("emilakku");
+          l.click();
  
     }
 	
-
+    //SHOP BY CATEGORY
 	@Test(priority = 2)
 	public void test2() {
 		
@@ -64,7 +66,7 @@ public class TEST extends BASE{
 	      s.addtocart();
 	}
 	
-
+    //CHECKOUT PAGE
 	@Test(priority = 3)
 	public void test3() throws InterruptedException {
 		
@@ -93,32 +95,39 @@ public class TEST extends BASE{
 	      
 	}
 	
+	//ORDER DETAILS PAGE
 	@Test(priority = 4)
 	public void test4() throws InterruptedException {
 		
-	  driver.navigate().to("https://glitzindia.in/user-home");
-	  driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(15));
-      WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
-      Thread.sleep(2000);
-      test = extent.createTest("Order Details page verification");
-      ORDERDETAILS o = new ORDERDETAILS(driver);
-      o.myorders();
-	  o.view();
-	  JavascriptExecutor js = (JavascriptExecutor) driver;
-      js.executeScript("window.scrollBy(0,100)");
-	  Thread.sleep(1000);
+	      driver.navigate().to("https://glitzindia.in/user-home");
+	      driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(15));
+          WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
+          test = extent.createTest("Order Details page verification");
+          ORDERDETAILS o = new ORDERDETAILS(driver);
+          o.myorders();
+	      o.view();
+	      JavascriptExecutor js = (JavascriptExecutor) driver;
+          js.executeScript("window.scrollBy(0,100)");
+	      Thread.sleep(1000);
 	}
 	
 	
+	//LOGOUT PAGE
 	@Test(priority = 5)
 	public void test5() throws InterruptedException {
-		
-		  driver.navigate().to("https://glitzindia.in/user-home");
+          
 		  driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(15));
 	      WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
 	      test = extent.createTest("Logout page verification");
 	      LOGOUT l = new LOGOUT(driver);
 	      l.account();
 	      l.click();
+	}
+	
+	@AfterTest
+	public void end()
+	{
+		extent.flush();
+		driver.quit();
 	}
 }
