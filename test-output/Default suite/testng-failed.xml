@@ -5,10 +5,11 @@
     <classes>
       <class name="TEST.TEST">
         <methods>
-          <include name="test4"/>
-          <include name="start"/>
-          <include name="browserclose"/>
           <include name="end"/>
+          <include name="start"/>
+          <include name="test3"/>
+          <include name="browserclose"/>
+          <include name="test2"/>
         </methods>
       </class> <!-- TEST.TEST -->
     </classes>

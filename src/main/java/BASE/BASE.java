@@ -68,7 +68,8 @@ public class BASE {
 	public void end() {
 	
 	    extent.flush();
-		driver.quit();	
+		driver.quit();
+		
 	}
 }
 

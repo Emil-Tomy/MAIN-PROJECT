@@ -10,12 +10,12 @@ public class SHOPBYCATEGORY {
 
 public WebDriver driver;
 
- //Test Case - shop by category -> click saree -> click add to cart button 
+ //Test Case - shop by category -> click saree -> click  add to cart button 
 	
 	@FindBy(xpath = "//a[text()='Home']")WebElement home;
 	@FindBy(xpath = "//a[text()='Shop by Category']")WebElement category;
 	@FindBy(xpath = "//a[text()='Sarees']")WebElement search;
-	@FindBy(xpath = "//img[@src='https://glitzindia.in/manage/uploads/products/thumb/87ee7057471eb30b2253f8d9c311e433.webp']")WebElement product;
+	@FindBy(xpath = "//img[@src='https://glitzindia.in/manage/uploads/products/thumb/b016577db7b0c7eed574f8e9f7d422f5.webp']")WebElement product;
 	@FindBy(xpath = "//button[@id='btn-cart-add']")WebElement addtocart;
 	
 	public SHOPBYCATEGORY(WebDriver driver) {

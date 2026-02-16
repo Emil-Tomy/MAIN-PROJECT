@@ -9,6 +9,7 @@ public class LOGOUT {
 
 	public WebDriver driver;
 	
+    //Test case - Click account -> Click logout
 	@FindBy(xpath = "//i[@class='navbar-tool-icon far fa-user lh22']")WebElement account;
 	@FindBy(xpath = "//a[text()='Logout']")WebElement Logout;
 	

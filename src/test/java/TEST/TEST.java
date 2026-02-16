@@ -6,6 +6,7 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.WebDriverWait;
+import org.testng.Assert;
 import org.testng.annotations.AfterTest;
 import org.testng.annotations.Test;
 
@@ -26,6 +27,7 @@ public class TEST extends BASE{
 		
 		  driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(15));
 		  WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
+		  
 		  test = extent.createTest("Registration page verification");
 	      REGISTER r = new REGISTER(driver);
 	      r.myaacount();
@@ -33,6 +35,10 @@ public class TEST extends BASE{
 	      r.enter_name("EMIL");
 	      r.enter_email("emiltomy97@gmail.com");
 	      r.enter_phone("9074384124");
+	      
+	      boolean RegisterButton = driver.findElement(By.xpath("//button[text()='Submit']")).isEnabled();
+	      Assert.assertTrue(RegisterButton, "Register button is enabled");
+	      
 	      r.Registersubmit();
 	}
 	
@@ -42,8 +48,14 @@ public class TEST extends BASE{
 		
 	      driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(15));
           WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
+          
           test = extent.createTest("Login page verification");
           LOGIN l = new LOGIN(driver);
+          
+          String expectedtitle = "User Signup | GlitzIndia Fashions"; 
+  		  String actualtitle = driver.getTitle();
+  		  Assert.assertEquals(actualtitle , expectedtitle,"Page title match");
+  		  
           l.account();
           l.enter_email("emiltomy97@gmail.com");
           l.enter_password("emilakku");
@@ -53,17 +65,24 @@ public class TEST extends BASE{
 	
     //SHOP BY CATEGORY
 	@Test(priority = 2)
-	public void test2() {
+	public void test2() throws InterruptedException {
 		
 		  driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(15));
 	      WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
+	      
 	      test = extent.createTest("Shop by category page verification");
 	      SHOPBYCATEGORY s = new SHOPBYCATEGORY(driver);
 	      s.home();
 	      s.category();
 	      s.search();
+	      Thread.sleep(2000);
 	      s.product();
+	      
+	      boolean button = driver.findElement(By.xpath("//button[@id='btn-cart-add']")).isDisplayed();
+		  Assert.assertTrue(button,"button is displayed");
+		  
 	      s.addtocart();
+	      
 	}
 	
     //CHECKOUT PAGE
@@ -72,11 +91,12 @@ public class TEST extends BASE{
 		
 		  driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(15));
 	      WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
+	      
 	      test = extent.createTest("Checkout page verification");
 	      CHECKOUT c = new CHECKOUT(driver);
 	      c.home();
 	      c.mycart();
-	      c.checkout();
+	      
 //	      c.name("EMIL");
 //	      c.house("Kizhakkekkuttu");
 //	      c.street("Karette");
@@ -88,7 +108,15 @@ public class TEST extends BASE{
 //	      c.city("Venjaramode");
 //	      c.district("TVM");
 //	      c.state();
-//	      c.enter_phone("9074384123");
+//	      c.enter_phone("9074384123")
+	      
+	      
+	      WebElement button = driver.findElement(By.xpath("//a[@href='https://glitzindia.in/checkout']"));
+	      String expected = "Checkout";
+		  String actual = button.getText();
+		  Assert.assertEquals(actual , expected ,"text matched");
+		  
+	      c.checkout();
 	      Thread.sleep(1000);
 	      c.placeorder();
 	      driver.navigate().back();
@@ -102,10 +130,18 @@ public class TEST extends BASE{
 	      driver.navigate().to("https://glitzindia.in/user-home");
 	      driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(15));
           WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
+          
           test = extent.createTest("Order Details page verification");
+          
           ORDERDETAILS o = new ORDERDETAILS(driver);
           o.myorders();
+          
+          String expected = "https://glitzindia.in/user-orders";
+		  String actual = driver.getCurrentUrl();
+		  Assert.assertEquals(actual, expected,"url is matching");
+		  
 	      o.view();
+	    
 	      JavascriptExecutor js = (JavascriptExecutor) driver;
           js.executeScript("window.scrollBy(0,100)");
 	      Thread.sleep(1000);
@@ -118,6 +154,7 @@ public class TEST extends BASE{
           
 		  driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(15));
 	      WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
+	      
 	      test = extent.createTest("Logout page verification");
 	      LOGOUT l = new LOGOUT(driver);
 	      l.account();

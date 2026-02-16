@@ -13,6 +13,7 @@ public class CHECKOUT {
 public WebDriver driver;
 	
    //Test Case - Click on cart button -> click checkout -> click placeorder button 
+
     @FindBy(xpath = "//a[text()='Home']")WebElement home;
     @FindBy(xpath = "//i[contains(@class,'nav__cart-icon')]")WebElement mycart;
 	@FindBy(xpath = "//a[@href='https://glitzindia.in/checkout']")WebElement checkout;
